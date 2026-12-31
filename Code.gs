@@ -2,7 +2,7 @@
 // Deploy as Web App: Execute as Me; access: Anyone with the link.
 // Change ADMIN_PASSWORD before deployment.
 const ADMIN_USER = "admin";
-const ADMIN_PASSWORD = "ChangeMe123!";
+const ADMIN_PASSWORD = "123";
 const SHEETS = {
  attendance:["Date","School","Class","Boys","Girls","Meals","Remarks"],
  stock:["Date","School","Item","Opening","Received","Used","Balance","Unit","Remarks"],
