@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PM POSHAN | ಶಾಲಾ ನಿರ್ವಹಣಾ ವ್ಯವಸ್ಥೆ</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brand-icon">🍲</div><div><b>PM POSHAN</b><small>ಶಾಲಾ ನಿರ್ವಹಣಾ ವ್ಯವಸ್ಥೆ</small></div></div>
+  <div class="school-label">ಶಾಲೆ ಆಯ್ಕೆ</div>
+  <select id="schoolSelect"><option>GHPS KARLAKOPPA</option><option>GHPS NARASAPUR</option></select>
+  <nav>
+    <button class="nav active" data-page="dashboard">▦　ಡ್ಯಾಶ್‌ಬೋರ್ಡ್</button>
+    <button class="nav" data-page="attendance">♙　ಹಾಜರಾತಿ / ಊಟ</button>
+    <button class="nav" data-page="stock">▤　ಆಹಾರ ಧಾನ್ಯ ಸ್ಟಾಕ್</button>
+    <button class="nav" data-page="milk">🥛　ಹಾಲಿನ ವಿವರ</button>
+    <button class="nav" data-page="eggs">🥚　ಮೊಟ್ಟೆ / ಬಾಳೆಹಣ್ಣು</button>
+    <button class="nav" data-page="expenses">₹　ಖರ್ಚುಗಳ ವಿವರ</button>
+    <button class="nav" data-page="reports">▧　ವರದಿಗಳು</button>
+  </nav>
+  <div class="side-bottom"><span class="dot"></span> Google Sheets ಸಂಪರ್ಕಕ್ಕೆ ಸಿದ್ಧ</div>
+</aside>
+<main>
+<header><button class="menu" id="menuBtn">☰</button><div><h1 id="pageTitle">ಡ್ಯಾಶ್‌ಬೋರ್ಡ್</h1><p id="today"></p></div><button class="logout" id="logoutBtn">ಲಾಗ್ ಔಟ್</button></header>
+<section id="loginPanel" class="login-wrap hidden">
+  <div class="login-card"><div class="brand-icon big">🍲</div><h2>PM POSHAN Admin Login</h2><p>ನಿರ್ವಾಹಕರ ವಿವರ ನಮೂದಿಸಿ</p>
+  <label>ಬಳಕೆದಾರ ಹೆಸರು</label><input id="username" value="admin">
+  <label>ಪಾಸ್‌ವರ್ಡ್</label><input id="password" type="password" placeholder="ಪಾಸ್‌ವರ್ಡ್">
+  <button class="primary full" id="loginBtn">ಲಾಗಿನ್</button><small id="loginMsg">ಮೊದಲ ಲಾಗಿನ್: admin / ChangeMe123!</small></div>
+</section>
+<section id="content">
+<div class="page" id="dashboard">
+  <div class="welcome"><div><h2>ನಮಸ್ಕಾರ! 👋</h2><p>ಇಂದಿನ PM POSHAN ಚಟುವಟಿಕೆಗಳ ಸಂಕ್ಷಿಪ್ತ ಮಾಹಿತಿ</p></div><span class="date-chip" id="dateChip"></span></div>
+  <div class="cards">
+    <article class="stat"><span>ಒಟ್ಟು ಊಟ ವಿತರಣೆ</span><strong id="mealTotal">0</strong><small>ದಾಖಲಾದ ಊಟಗಳು</small></article>
+    <article class="stat blue"><span>ವಿದ್ಯಾರ್ಥಿಗಳ ಹಾಜರಾತಿ</span><strong id="attendanceTotal">0</strong><small>ದಾಖಲಾದ ಹಾಜರಾತಿ</small></article>
+    <article class="stat orange"><span>ಹಾಲಿನ ಪ್ರಮಾಣ</span><strong id="milkTotal">0</strong><small>ಒಟ್ಟು ಲೀಟರ್</small></article>
+    <article class="stat purple"><span>ಒಟ್ಟು ಖರ್ಚು</span><strong id="expenseTotal">₹0</strong><small>ದಾಖಲಾದ ವೆಚ್ಚ</small></article>
+  </div>
+  <div class="panel"><div class="panel-head"><div><h3>ತ್ವರಿತ ನಮೂದು</h3><p>ದೈನಂದಿನ ವಿವರಗಳನ್ನು ದಾಖಲಿಸಿ</p></div></div><div class="quick">
+    <button data-go="attendance">＋ ಹಾಜರಾತಿ ದಾಖಲಿಸಿ</button><button data-go="stock">＋ ಸ್ಟಾಕ್ ದಾಖಲಿಸಿ</button><button data-go="milk">＋ ಹಾಲಿನ ವಿವರ</button><button data-go="eggs">＋ ಮೊಟ್ಟೆ / ಬಾಳೆಹಣ್ಣು</button><button data-go="expenses">＋ ಖರ್ಚು ದಾಖಲಿಸಿ</button>
+  </div></div>
+  <div class="panel"><div class="panel-head"><div><h3>ಇತ್ತೀಚಿನ ದಾಖಲೆಗಳು</h3><p>ಈ ಶಾಲೆಯ ಇತ್ತೀಚಿನ ನಮೂದುಗಳು</p></div><button class="text-btn" data-go="reports">ಎಲ್ಲಾ ವರದಿಗಳು →</button></div><div id="recent" class="empty">ದಾಖಲೆಗಳನ್ನು ನೋಡಲು Google Sheets ಸಂಪರ್ಕಿಸಿ.</div></div>
+</div>
+<div class="page hidden" id="attendance"><div class="panel form-panel"><h2>ದೈನಂದಿನ ಹಾಜರಾತಿ ಮತ್ತು ಊಟ</h2><form data-action="attendance" class="data-form">
+<label>ದಿನಾಂಕ<input name="date" type="date" required></label><label>ತರಗತಿ<input name="className" placeholder="ಉದಾ: 1 ರಿಂದ 7" required></label><label>ಗಂಡು ಮಕ್ಕಳು<input name="boys" type="number" min="0" required></label><label>ಹೆಣ್ಣು ಮಕ್ಕಳು<input name="girls" type="number" min="0" required></label><label>ಊಟ ಪಡೆದ ವಿದ್ಯಾರ್ಥಿಗಳು<input name="meals" type="number" min="0" required></label><label class="wide">ಟಿಪ್ಪಣಿ<input name="remarks" placeholder="ಐಚ್ಛಿಕ"></label><button class="primary">ದಾಖಲೆ ಉಳಿಸಿ</button></form></div></div>
+<div class="page hidden" id="stock"><div class="panel form-panel"><h2>ಆಹಾರ ಧಾನ್ಯ ಸ್ಟಾಕ್</h2><form data-action="stock" class="data-form">
+<label>ದಿನಾಂಕ<input name="date" type="date" required></label><label>ಧಾನ್ಯದ ಹೆಸರು<input name="item" placeholder="ಅಕ್ಕಿ / ಬೇಳೆ" required></label><label>ಆರಂಭಿಕ ಸ್ಟಾಕ್<input name="opening" type="number" step="0.01" required></label><label>ಸ್ವೀಕರಿಸಿದ ಪ್ರಮಾಣ<input name="received" type="number" step="0.01" required></label><label>ಬಳಸಿದ ಪ್ರಮಾಣ<input name="used" type="number" step="0.01" required></label><label>ಘಟಕ<select name="unit"><option>ಕೆ.ಜಿ.</option><option>ಲೀಟರ್</option><option>ಸಂಖ್ಯೆ</option></select></label><label class="wide">ಟಿಪ್ಪಣಿ<input name="remarks"></label><button class="primary">ಸ್ಟಾಕ್ ಉಳಿಸಿ</button></form></div></div>
+<div class="page hidden" id="milk"><div class="panel form-panel"><h2>ಹಾಲಿನ ವಿವರ</h2><form data-action="milk" class="data-form">
+<label>ದಿನಾಂಕ<input name="date" type="date" required></label><label>ವಿದ್ಯಾರ್ಥಿಗಳ ಸಂಖ್ಯೆ<input name="students" type="number" min="0" required></label><label>ಹಾಲಿನ ಪ್ರಮಾಣ<input name="quantity" type="number" step="0.01" required></label><label>ಘಟಕ<select name="unit"><option>ಲೀಟರ್</option><option>ಮಿಲಿ ಲೀಟರ್</option></select></label><label class="wide">ಟಿಪ್ಪಣಿ<input name="remarks"></label><button class="primary">ಹಾಲಿನ ವಿವರ ಉಳಿಸಿ</button></form></div></div>
+<div class="page hidden" id="eggs"><div class="panel form-panel"><h2>ಮೊಟ್ಟೆ ಮತ್ತು ಬಾಳೆಹಣ್ಣು</h2><form data-action="eggs" class="data-form">
+<label>ದಿನಾಂಕ<input name="date" type="date" required></label><label>ವಿದ್ಯಾರ್ಥಿಗಳ ಸಂಖ್ಯೆ<input name="students" type="number" min="0" required></label><label>ಮೊಟ್ಟೆಗಳ ಸಂಖ್ಯೆ<input name="eggs" type="number" min="0" required></label><label>ಬಾಳೆಹಣ್ಣುಗಳ ಸಂಖ್ಯೆ<input name="bananas" type="number" min="0" required></label><label class="wide">ಟಿಪ್ಪಣಿ<input name="remarks"></label><button class="primary">ವಿವರ ಉಳಿಸಿ</button></form></div></div>
+<div class="page hidden" id="expenses"><div class="panel form-panel"><h2>ಖರ್ಚುಗಳ ವಿವರ</h2><form data-action="expenses" class="data-form">
+<label>ದಿನಾಂಕ<input name="date" type="date" required></label><label>ಖರ್ಚಿನ ವಿಧ<input name="category" placeholder="ಉದಾ: ತರಕಾರಿ" required></label><label>ವಿವರಣೆ<input name="description" required></label><label>ಮೊತ್ತ (₹)<input name="amount" type="number" min="0" step="0.01" required></label><label class="wide">ಟಿಪ್ಪಣಿ<input name="remarks"></label><button class="primary">ಖರ್ಚು ಉಳಿಸಿ</button></form></div></div>
+<div class="page hidden" id="reports"><div class="panel"><h2>ವರದಿಗಳು</h2><p>ಶಾಲೆ ಮತ್ತು ತಿಂಗಳು ಆಯ್ಕೆ ಮಾಡಿ Google Sheets ನಿಂದ ವರದಿ ಪಡೆಯಿರಿ.</p><div class="report-controls"><label>ತಿಂಗಳು<input id="reportMonth" type="month"></label><button class="primary" id="loadReport">ವರದಿ ಪಡೆಯಿರಿ</button><button id="printBtn">ಮುದ್ರಿಸಿ</button></div><div id="reportResult" class="empty">ವರದಿ ಪಡೆಯಲು ಮೇಲಿನ ಬಟನ್ ಒತ್ತಿರಿ.</div></div></div>
+</section>
+<div id="toast" class="toast"></div>
+<footer>PM POSHAN • ಶಾಲಾ ನಿರ್ವಹಣಾ ವ್ಯವಸ್ಥೆ</footer>
+</main></div><script src="app.js"></script>
+</body></html>
